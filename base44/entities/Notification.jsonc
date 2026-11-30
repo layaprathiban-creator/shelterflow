@@ -1,0 +1,59 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "shelter_id": {
+      "type": "string"
+    },
+    "animal_id": {
+      "type": "string"
+    },
+    "animal_name": {
+      "type": "string"
+    },
+    "animal_photo_url": {
+      "type": "string"
+    },
+    "target_email": {
+      "type": "string",
+      "description": "Volunteer this notification is for (trained / position kinds)"
+    },
+    "message": {
+      "type": "string",
+      "description": "Extra text, e.g. the position names for a position notification"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "adopted",
+        "foster",
+        "trained",
+        "position"
+      ]
+    },
+    "seen_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "shelter_id",
+    "kind"
+  ],
+  "rls": {
+    "create": {
+      "data.shelter_id": "{{user.data.shelter_id}}"
+    },
+    "read": {
+      "data.shelter_id": "{{user.data.shelter_id}}"
+    },
+    "update": {
+      "data.shelter_id": "{{user.data.shelter_id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

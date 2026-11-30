@@ -1,0 +1,43 @@
+{
+  "name": "Urgent Message Email",
+  "description": "Emails the staff member when a message is marked urgent",
+  "trigger": {
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "Message",
+      "events": [
+        "create"
+      ]
+    },
+    "condition": "${ .trigger.data.urgent == true }"
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "urgent_message_email",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "email_staff": {
+          "call": "send_email",
+          "with": {
+            "template_name": "UrgentMessage",
+            "to": "${ .trigger.data.to_email }",
+            "description": "Tells the staff member a volunteer sent an urgent message",
+            "variables": {
+              "from_name": "${ .trigger.data.from_name // .trigger.data.from_email }",
+              "message": "${ .trigger.data.body }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Email staff member",
+            "description": "Urgent message alert"
+          }
+        }
+      }
+    ]
+  }
+}

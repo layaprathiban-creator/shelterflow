@@ -1,0 +1,36 @@
+<mjml>
+  <mj-head>
+    <mj-title>Urgent message from {{from_name}}</mj-title>
+    <mj-preview>{{from_name}} marked a message as urgent on ShelterFlow</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Arial, Helvetica, sans-serif" />
+      <mj-section background-color="#ffffff" padding="0 32px" />
+      <mj-text color="#000000" font-size="15px" line-height="1.6" padding="0" />
+      <mj-button background-color="#000000" color="#ffffff" border-radius="4px" font-weight="700" inner-padding="12px 24px" align="left" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f6f7f9">
+    <mj-section background-color="#111111" padding="20px 32px">
+      <mj-column>
+        <mj-image src="https://media.base44.com/images/public/6ac2e1e59c06a3b2777918c1/060e57a0a_logo.png" alt="ShelterFlow" width="40px" align="left" padding="0" />
+        <mj-text color="#ffffff" font-size="18px" font-weight="700" padding="8px 0 0">ShelterFlow</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="32px 32px 8px">
+      <mj-column>
+        <mj-text font-size="26px" font-weight="700" line-height="1.2">Urgent message from {{from_name}}</mj-text>
+        <mj-text color="#6b7280" padding="8px 0 0">Please open ShelterFlow and reply as soon as you can.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="16px 32px 8px">
+      <mj-column border-left="4px solid #dc2626" background-color="#f6f7f9" padding="12px 16px">
+        <mj-text>{{message}}</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="16px 32px 32px">
+      <mj-column>
+        <mj-button href="https://nifty-care-flow-app.base44.app">Open ShelterFlow</mj-button>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

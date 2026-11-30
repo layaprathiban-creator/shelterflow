@@ -1,0 +1,41 @@
+{
+  "name": "ShelterContact",
+  "type": "object",
+  "properties": {
+    "shelter_id": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "staff",
+        "volunteer"
+      ]
+    }
+  },
+  "required": [
+    "shelter_id",
+    "email",
+    "role"
+  ],
+  "rls": {
+    "create": {
+      "data.email": "{{user.email}}"
+    },
+    "read": {
+      "data.shelter_id": "{{user.data.shelter_id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

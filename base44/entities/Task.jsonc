@@ -1,0 +1,141 @@
+{
+  "name": "Task",
+  "type": "object",
+  "properties": {
+    "shelter_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "Task name"
+    },
+    "instructions": {
+      "type": "string"
+    },
+    "animal_id": {
+      "type": "string",
+      "description": "Optional. General tasks have no animal"
+    },
+    "animal_name": {
+      "type": "string"
+    },
+    "suggested_activity": {
+      "type": "string"
+    },
+    "activity_type": {
+      "type": "string",
+      "enum": [
+        "walk",
+        "enrichment",
+        "general"
+      ]
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Volunteer position keys this task is for. Empty means any volunteer"
+    },
+    "requires_trained": {
+      "type": "boolean",
+      "default": false
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "default": "normal"
+    },
+    "explanation": {
+      "type": "string",
+      "description": "Why this task matters"
+    },
+    "assigned_email": {
+      "type": "string",
+      "description": "If set, only this volunteer can claim the task"
+    },
+    "assigned_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "claimed",
+        "completed",
+        "cancelled"
+      ],
+      "default": "claimed"
+    },
+    "claimed_by_email": {
+      "type": "string"
+    },
+    "claimed_by_name": {
+      "type": "string"
+    },
+    "claimed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completion_notes": {
+      "type": "string"
+    },
+    "cancelled_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "shelter_id"
+  ],
+  "rls": {
+    "create": {
+      "$and": [
+        {
+          "data.shelter_id": "{{user.data.shelter_id}}"
+        },
+        {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        }
+      ]
+    },
+    "read": {
+      "data.shelter_id": "{{user.data.shelter_id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.claimed_by_email": "{{user.email}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "$and": [
+            {
+              "data.shelter_id": "{{user.data.shelter_id}}"
+            },
+            {
+              "user_condition": {
+                "data.shelter_role": "staff"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

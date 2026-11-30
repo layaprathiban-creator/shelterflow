@@ -1,0 +1,88 @@
+{
+  "name": "VolunteerProfile",
+  "type": "object",
+  "properties": {
+    "shelter_id": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "trained": {
+      "type": "boolean",
+      "default": false,
+      "description": "Trained / behavior-team volunteer",
+      "rls": {
+        "create": {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        },
+        "update": {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        }
+      }
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Volunteer position keys. Separate from app access and animal permissions",
+      "rls": {
+        "create": {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        },
+        "update": {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "shelter_id",
+    "email"
+  ],
+  "rls": {
+    "create": {
+      "data.shelter_id": "{{user.data.shelter_id}}"
+    },
+    "read": {
+      "data.shelter_id": "{{user.data.shelter_id}}"
+    },
+    "update": {
+      "$and": [
+        {
+          "data.shelter_id": "{{user.data.shelter_id}}"
+        },
+        {
+          "$or": [
+            {
+              "data.email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "data.shelter_role": "staff"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

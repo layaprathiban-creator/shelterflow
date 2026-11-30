@@ -1,0 +1,104 @@
+{
+  "name": "Report",
+  "type": "object",
+  "properties": {
+    "shelter_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "message",
+        "concern",
+        "urgent"
+      ],
+      "default": "message"
+    },
+    "animal_id": {
+      "type": "string"
+    },
+    "animal_name": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "from_email": {
+      "type": "string"
+    },
+    "from_name": {
+      "type": "string"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Private file reference (signed on view)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "in_review",
+        "resolved"
+      ],
+      "default": "new"
+    },
+    "staff_response": {
+      "type": "string"
+    },
+    "responded_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "shelter_id",
+    "body",
+    "from_email"
+  ],
+  "rls": {
+    "create": {
+      "data.from_email": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.from_email": "{{user.email}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "$and": [
+            {
+              "data.shelter_id": "{{user.data.shelter_id}}"
+            },
+            {
+              "user_condition": {
+                "data.shelter_role": "staff"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "update": {
+      "$and": [
+        {
+          "data.shelter_id": "{{user.data.shelter_id}}"
+        },
+        {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

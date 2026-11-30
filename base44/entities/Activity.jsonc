@@ -1,0 +1,114 @@
+{
+  "name": "Activity",
+  "type": "object",
+  "properties": {
+    "shelter_id": {
+      "type": "string"
+    },
+    "animal_id": {
+      "type": "string"
+    },
+    "animal_name": {
+      "type": "string"
+    },
+    "volunteer_email": {
+      "type": "string"
+    },
+    "volunteer_name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "changed_toys",
+        "interactive_play",
+        "treat_dispenser",
+        "other_enrichment",
+        "walk",
+        "fed",
+        "training",
+        "play",
+        "socialization",
+        "grooming",
+        "puzzle",
+        "quiet_time",
+        "enrichment_toy",
+        "other"
+      ]
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "location": {
+      "type": "string",
+      "enum": [
+        "indoor",
+        "outdoor"
+      ]
+    },
+    "walk_details": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "helpful": {
+      "type": "boolean",
+      "description": "Volunteer observed that this activity seemed to help or the animal enjoyed it"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Private file reference (signed on view)"
+    },
+    "logged_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "corrected_by": {
+      "type": "string"
+    },
+    "corrected_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "shelter_id",
+    "animal_id",
+    "type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "data.shelter_id": "{{user.data.shelter_id}}"
+    },
+    "update": {
+      "$and": [
+        {
+          "data.shelter_id": "{{user.data.shelter_id}}"
+        },
+        {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$and": [
+        {
+          "data.shelter_id": "{{user.data.shelter_id}}"
+        },
+        {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        }
+      ]
+    }
+  }
+}

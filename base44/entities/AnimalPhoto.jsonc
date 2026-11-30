@@ -1,0 +1,51 @@
+{
+  "name": "AnimalPhoto",
+  "type": "object",
+  "properties": {
+    "shelter_id": {
+      "type": "string"
+    },
+    "animal_id": {
+      "type": "string"
+    },
+    "animal_name": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "description": "Private file reference (signed on view)"
+    },
+    "uploaded_by_name": {
+      "type": "string"
+    },
+    "uploaded_by_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "shelter_id",
+    "animal_id",
+    "url"
+  ],
+  "rls": {
+    "create": {
+      "$and": [
+        {
+          "data.uploaded_by_email": "{{user.email}}"
+        },
+        {
+          "data.shelter_id": "{{user.data.shelter_id}}"
+        }
+      ]
+    },
+    "read": {
+      "data.shelter_id": "{{user.data.shelter_id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

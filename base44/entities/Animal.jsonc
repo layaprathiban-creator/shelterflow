@@ -1,0 +1,220 @@
+{
+  "name": "Animal",
+  "type": "object",
+  "properties": {
+    "shelter_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "species": {
+      "type": "string",
+      "enum": [
+        "dog",
+        "cat",
+        "rabbit",
+        "other"
+      ],
+      "default": "dog"
+    },
+    "breed": {
+      "type": "string"
+    },
+    "age": {
+      "type": "string"
+    },
+    "sex": {
+      "type": "string",
+      "enum": [
+        "female",
+        "male",
+        "unknown"
+      ]
+    },
+    "weight": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string",
+      "description": "Coat color / markings"
+    },
+    "fixed": {
+      "type": "boolean",
+      "description": "Spayed or neutered"
+    },
+    "kennel": {
+      "type": "string",
+      "description": "Kennel / room location"
+    },
+    "intake_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "microchip": {
+      "type": "string"
+    },
+    "house_trained": {
+      "type": "boolean"
+    },
+    "good_with": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Dogs, cats, kids"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "foster",
+        "medical_hold",
+        "adopted"
+      ],
+      "default": "available",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        }
+      }
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Private file reference (signed on view)"
+    },
+    "needs": {
+      "type": "string",
+      "description": "Individual enrichment needs"
+    },
+    "care_notes": {
+      "type": "string"
+    },
+    "stress_level": {
+      "type": "string",
+      "enum": [
+        "none",
+        "low",
+        "elevated",
+        "high"
+      ],
+      "default": "none"
+    },
+    "stress_notes": {
+      "type": "string"
+    },
+    "staff_priority": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "default": "normal",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        }
+      }
+    },
+    "needs_attention": {
+      "type": "boolean",
+      "default": false,
+      "description": "Staff picked: show this animal first in the volunteer task list",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        }
+      }
+    },
+    "handling_level": {
+      "type": "string",
+      "enum": [
+        "all_volunteers",
+        "assigned_only",
+        "trained_only",
+        "staff_only"
+      ],
+      "default": "all_volunteers",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        }
+      }
+    },
+    "assigned_volunteers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Volunteer emails for assigned_only animals",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "data.shelter_role": "staff"
+          }
+        }
+      }
+    },
+    "dietary_restrictions": {
+      "type": "string"
+    },
+    "preferences": {
+      "type": "string",
+      "description": "Known likes and dislikes"
+    },
+    "live_status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "in_progress",
+        "out_for_walk",
+        "unavailable",
+        "needs_review"
+      ],
+      "default": "available"
+    },
+    "active_volunteer_email": {
+      "type": "string"
+    },
+    "active_volunteer_name": {
+      "type": "string"
+    },
+    "active_since": {
+      "type": "string"
+    },
+    "last_enrichment_at": {
+      "type": "string"
+    },
+    "is_demo": {
+      "type": "boolean",
+      "description": "Demonstration sample data"
+    }
+  },
+  "required": [
+    "shelter_id",
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "data.shelter_id": "{{user.data.shelter_id}}"
+    },
+    "read": {
+      "data.shelter_id": "{{user.data.shelter_id}}"
+    },
+    "update": {
+      "data.shelter_id": "{{user.data.shelter_id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
